@@ -1,0 +1,15 @@
+mode: debug
+
+#  mysql
+database:
+  host: host?
+  port: port?
+  user: user?
+  password: password?
+  schema: database?
+
+# redis
+cache:
+  host: host?
+  port: port?
+  password: password?

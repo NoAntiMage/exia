@@ -1,0 +1,795 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "This is a sample server celler server.",
+        "title": "Swagger Example API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "API Support",
+            "url": "http://www.swagger.io/support",
+            "email": "support@swagger.io"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0"
+    },
+    "host": "localhost:8000",
+    "basePath": "/api",
+    "paths": {
+        "/auth/login": {
+            "post": {
+                "description": "Login by username \u0026 password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Login",
+                "parameters": [
+                    {
+                        "description": "auth data",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.LoginReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "login failed"
+                    }
+                }
+            }
+        },
+        "/auth/logout": {
+            "get": {
+                "description": "Logout",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Logout",
+                "responses": {
+                    "200": {
+                        "description": "logout failed"
+                    }
+                }
+            }
+        },
+        "/system/permissions/": {
+            "delete": {
+                "description": "Deletes permissions by permission Ids",
+                "tags": [
+                    "permission"
+                ],
+                "summary": "Deletes permissions",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Permission Ids",
+                        "name": "ids",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "permission deletion failed"
+                    }
+                }
+            }
+        },
+        "/system/permissions/create": {
+            "post": {
+                "description": "Creates a new permission",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "permission"
+                ],
+                "summary": "Creates a permission",
+                "parameters": [
+                    {
+                        "description": "permission data",
+                        "name": "perm",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.CreatePermReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "permission creation failed"
+                    }
+                }
+            }
+        },
+        "/system/permissions/json": {
+            "get": {
+                "description": "Fetches a list of all permissions",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "permission"
+                ],
+                "summary": "Fetches all permissions",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "pagination page num",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "pagination per page num",
+                        "name": "perPage",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "permission fetch failed"
+                    }
+                }
+            }
+        },
+        "/system/permissions/{id}/": {
+            "delete": {
+                "description": "Deletes a permission by permission Id",
+                "tags": [
+                    "permission"
+                ],
+                "summary": "Deletes permission",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Permission Id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "permission deletion failed"
+                    }
+                }
+            }
+        },
+        "/system/permissions/{id}/json": {
+            "get": {
+                "description": "Fetches a permission by permission Id",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "permission"
+                ],
+                "summary": "Fetches a permission",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Permission Id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "permission not found"
+                    }
+                }
+            }
+        },
+        "/system/permissions/{id}/update": {
+            "post": {
+                "description": "Updates permission details by permission Id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "permission"
+                ],
+                "summary": "Updates permission details",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Permission Id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Permission data",
+                        "name": "perm",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.UpdatePermReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "permission update failed"
+                    }
+                }
+            }
+        },
+        "/system/roles/": {
+            "delete": {
+                "description": "Deletes roles by role Ids",
+                "tags": [
+                    "role"
+                ],
+                "summary": "Deletes roles",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Role Ids",
+                        "name": "ids",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "role deletion failed"
+                    }
+                }
+            }
+        },
+        "/system/roles/create": {
+            "post": {
+                "description": "Creates a new role",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "role"
+                ],
+                "summary": "Creates a role",
+                "parameters": [
+                    {
+                        "description": "role data",
+                        "name": "role",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.CreateRoleReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "role creation failed"
+                    }
+                }
+            }
+        },
+        "/system/roles/json": {
+            "get": {
+                "description": "Fetches a list of all roles",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "role"
+                ],
+                "summary": "Fetches all roles",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "pagination page num",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "pagination per page num",
+                        "name": "perPage",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "role fetch failed"
+                    }
+                }
+            }
+        },
+        "/system/roles/{id}/": {
+            "delete": {
+                "description": "Deletes a role by role Id",
+                "tags": [
+                    "role"
+                ],
+                "summary": "Deletes role",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Role Id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "role deletion failed"
+                    }
+                }
+            }
+        },
+        "/system/roles/{id}/json": {
+            "get": {
+                "description": "Fetches a role by role Id",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "role"
+                ],
+                "summary": "Fetches a role",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Role Id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "role not found"
+                    }
+                }
+            }
+        },
+        "/system/users/": {
+            "delete": {
+                "description": "Deletes users by user Ids",
+                "tags": [
+                    "user"
+                ],
+                "summary": "Deletes users",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User Ids",
+                        "name": "ids",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Users deleted"
+                    }
+                }
+            }
+        },
+        "/system/users/create": {
+            "post": {
+                "description": "Creates a new user",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "Creates a user",
+                "parameters": [
+                    {
+                        "description": "user data",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.CreateUserReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "user creation failed"
+                    }
+                }
+            }
+        },
+        "/system/users/json": {
+            "get": {
+                "description": "Fetches a list of all users",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "Fetches all users",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "pagination page num",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "pagination per page num",
+                        "name": "perPage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "username",
+                        "name": "username",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "realname",
+                        "name": "realname",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Users",
+                        "schema": {
+                            "$ref": "#/definitions/types.ArrayResp-mo_User"
+                        }
+                    }
+                }
+            }
+        },
+        "/system/users/{id}/": {
+            "delete": {
+                "description": "Deletes a user by user Id",
+                "tags": [
+                    "user"
+                ],
+                "summary": "Deletes user",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "User Id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User deleted"
+                    }
+                }
+            }
+        },
+        "/system/users/{id}/json": {
+            "get": {
+                "description": "Fetches a user profile by user Id",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "Fetches a user profile",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "User Id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User profile",
+                        "schema": {
+                            "$ref": "#/definitions/mo.User"
+                        }
+                    }
+                }
+            }
+        },
+        "/system/users/{id}/update": {
+            "post": {
+                "description": "Updates user details by user Id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user"
+                ],
+                "summary": "Updates user details",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "User Id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "User data",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.UpdateUserReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User Updated"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "mo.Perm": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "parentPermId": {
+                    "type": "integer"
+                },
+                "permId": {
+                    "type": "integer"
+                },
+                "permKey": {
+                    "type": "string"
+                },
+                "permName": {
+                    "type": "string"
+                },
+                "roles": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/mo.Role"
+                    }
+                }
+            }
+        },
+        "mo.Role": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "isActive": {
+                    "type": "integer"
+                },
+                "perms": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/mo.Perm"
+                    }
+                },
+                "roleKey": {
+                    "type": "string"
+                },
+                "roleName": {
+                    "type": "string"
+                },
+                "users": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/mo.User"
+                    }
+                }
+            }
+        },
+        "mo.User": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "realname": {
+                    "type": "string"
+                },
+                "user_roles": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/mo.Role"
+                    }
+                },
+                "user_type": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.ArrayResp-mo_Perm": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/mo.Perm"
+                    }
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "types.ArrayResp-mo_Role": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/mo.Role"
+                    }
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "types.ArrayResp-mo_User": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/mo.User"
+                    }
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "types.CreatePermReq": {
+            "type": "object",
+            "properties": {
+                "parentPermId": {
+                    "type": "integer"
+                },
+                "permId": {
+                    "type": "integer"
+                },
+                "permKey": {
+                    "type": "string"
+                },
+                "permName": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.CreateRoleReq": {
+            "type": "object",
+            "properties": {
+                "roleKey": {
+                    "type": "string"
+                },
+                "roleName": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.CreateUserReq": {
+            "type": "object",
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "realname": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.LoginReq": {
+            "type": "object",
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.LogoutResp": {
+            "type": "object",
+            "properties": {
+                "hasLogout": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "types.UpdatePermReq": {
+            "type": "object",
+            "properties": {
+                "parentPermId": {
+                    "type": "integer"
+                },
+                "permKey": {
+                    "type": "string"
+                },
+                "permName": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.UpdateUserReq": {
+            "type": "object",
+            "properties": {
+                "realname": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

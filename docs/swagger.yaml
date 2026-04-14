@@ -1,0 +1,518 @@
+basePath: /api
+definitions:
+  mo.Perm:
+    properties:
+      id:
+        type: integer
+      parentPermId:
+        type: integer
+      permId:
+        type: integer
+      permKey:
+        type: string
+      permName:
+        type: string
+      roles:
+        items:
+          $ref: '#/definitions/mo.Role'
+        type: array
+    type: object
+  mo.Role:
+    properties:
+      id:
+        type: integer
+      isActive:
+        type: integer
+      perms:
+        items:
+          $ref: '#/definitions/mo.Perm'
+        type: array
+      roleKey:
+        type: string
+      roleName:
+        type: string
+      users:
+        items:
+          $ref: '#/definitions/mo.User'
+        type: array
+    type: object
+  mo.User:
+    properties:
+      email:
+        type: string
+      gender:
+        type: string
+      id:
+        type: integer
+      password:
+        type: string
+      phone:
+        type: string
+      realname:
+        type: string
+      user_roles:
+        items:
+          $ref: '#/definitions/mo.Role'
+        type: array
+      user_type:
+        type: string
+      username:
+        type: string
+    type: object
+  types.ArrayResp-mo_Perm:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/mo.Perm'
+        type: array
+      page:
+        type: integer
+      total:
+        type: integer
+    type: object
+  types.ArrayResp-mo_Role:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/mo.Role'
+        type: array
+      page:
+        type: integer
+      total:
+        type: integer
+    type: object
+  types.ArrayResp-mo_User:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/mo.User'
+        type: array
+      page:
+        type: integer
+      total:
+        type: integer
+    type: object
+  types.CreatePermReq:
+    properties:
+      parentPermId:
+        type: integer
+      permId:
+        type: integer
+      permKey:
+        type: string
+      permName:
+        type: string
+    type: object
+  types.CreateRoleReq:
+    properties:
+      roleKey:
+        type: string
+      roleName:
+        type: string
+    type: object
+  types.CreateUserReq:
+    properties:
+      password:
+        type: string
+      realname:
+        type: string
+      username:
+        type: string
+    type: object
+  types.LoginReq:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  types.LogoutResp:
+    properties:
+      hasLogout:
+        type: boolean
+    type: object
+  types.UpdatePermReq:
+    properties:
+      parentPermId:
+        type: integer
+      permKey:
+        type: string
+      permName:
+        type: string
+    type: object
+  types.UpdateUserReq:
+    properties:
+      realname:
+        type: string
+    type: object
+host: localhost:8000
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a sample server celler server.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Swagger Example API
+  version: "1.0"
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Login by username & password
+      parameters:
+      - description: auth data
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/types.LoginReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: login failed
+      summary: Login
+      tags:
+      - auth
+  /auth/logout:
+    get:
+      consumes:
+      - application/json
+      description: Logout
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: logout failed
+      summary: Logout
+      tags:
+      - auth
+  /system/permissions/:
+    delete:
+      description: Deletes permissions by permission Ids
+      parameters:
+      - description: Permission Ids
+        in: query
+        name: ids
+        required: true
+        type: string
+      responses:
+        "200":
+          description: permission deletion failed
+      summary: Deletes permissions
+      tags:
+      - permission
+  /system/permissions/{id}/:
+    delete:
+      description: Deletes a permission by permission Id
+      parameters:
+      - description: Permission Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: permission deletion failed
+      summary: Deletes permission
+      tags:
+      - permission
+  /system/permissions/{id}/json:
+    get:
+      description: Fetches a permission by permission Id
+      parameters:
+      - description: Permission Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: permission not found
+      summary: Fetches a permission
+      tags:
+      - permission
+  /system/permissions/{id}/update:
+    post:
+      consumes:
+      - application/json
+      description: Updates permission details by permission Id
+      parameters:
+      - description: Permission Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Permission data
+        in: body
+        name: perm
+        required: true
+        schema:
+          $ref: '#/definitions/types.UpdatePermReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: permission update failed
+      summary: Updates permission details
+      tags:
+      - permission
+  /system/permissions/create:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new permission
+      parameters:
+      - description: permission data
+        in: body
+        name: perm
+        required: true
+        schema:
+          $ref: '#/definitions/types.CreatePermReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: permission creation failed
+      summary: Creates a permission
+      tags:
+      - permission
+  /system/permissions/json:
+    get:
+      description: Fetches a list of all permissions
+      parameters:
+      - description: pagination page num
+        in: query
+        name: page
+        type: string
+      - description: pagination per page num
+        in: query
+        name: perPage
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: permission fetch failed
+      summary: Fetches all permissions
+      tags:
+      - permission
+  /system/roles/:
+    delete:
+      description: Deletes roles by role Ids
+      parameters:
+      - description: Role Ids
+        in: query
+        name: ids
+        required: true
+        type: string
+      responses:
+        "200":
+          description: role deletion failed
+      summary: Deletes roles
+      tags:
+      - role
+  /system/roles/{id}/:
+    delete:
+      description: Deletes a role by role Id
+      parameters:
+      - description: Role Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: role deletion failed
+      summary: Deletes role
+      tags:
+      - role
+  /system/roles/{id}/json:
+    get:
+      description: Fetches a role by role Id
+      parameters:
+      - description: Role Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: role not found
+      summary: Fetches a role
+      tags:
+      - role
+  /system/roles/create:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new role
+      parameters:
+      - description: role data
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/types.CreateRoleReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: role creation failed
+      summary: Creates a role
+      tags:
+      - role
+  /system/roles/json:
+    get:
+      description: Fetches a list of all roles
+      parameters:
+      - description: pagination page num
+        in: query
+        name: page
+        type: string
+      - description: pagination per page num
+        in: query
+        name: perPage
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: role fetch failed
+      summary: Fetches all roles
+      tags:
+      - role
+  /system/users/:
+    delete:
+      description: Deletes users by user Ids
+      parameters:
+      - description: User Ids
+        in: query
+        name: ids
+        required: true
+        type: string
+      responses:
+        "200":
+          description: Users deleted
+      summary: Deletes users
+      tags:
+      - user
+  /system/users/{id}/:
+    delete:
+      description: Deletes a user by user Id
+      parameters:
+      - description: User Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: User deleted
+      summary: Deletes user
+      tags:
+      - user
+  /system/users/{id}/json:
+    get:
+      description: Fetches a user profile by user Id
+      parameters:
+      - description: User Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User profile
+          schema:
+            $ref: '#/definitions/mo.User'
+      summary: Fetches a user profile
+      tags:
+      - user
+  /system/users/{id}/update:
+    post:
+      consumes:
+      - application/json
+      description: Updates user details by user Id
+      parameters:
+      - description: User Id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: User data
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/types.UpdateUserReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User Updated
+      summary: Updates user details
+      tags:
+      - user
+  /system/users/create:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user
+      parameters:
+      - description: user data
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/types.CreateUserReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: user creation failed
+      summary: Creates a user
+      tags:
+      - user
+  /system/users/json:
+    get:
+      description: Fetches a list of all users
+      parameters:
+      - description: pagination page num
+        in: query
+        name: page
+        type: string
+      - description: pagination per page num
+        in: query
+        name: perPage
+        type: string
+      - description: username
+        in: query
+        name: username
+        type: string
+      - description: realname
+        in: query
+        name: realname
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Users
+          schema:
+            $ref: '#/definitions/types.ArrayResp-mo_User'
+      summary: Fetches all users
+      tags:
+      - user
+swagger: "2.0"
